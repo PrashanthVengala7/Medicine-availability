@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Admin Dashboard -->
+{% if session.get('role') == 'admin' %}
+
+
+<div class="dashboard-container">
+
+    <div class="operations-sidebar">
+        <h3>Operations</h3>
+
+        <a href="/dashboard?view=add_medicine">Add Medicine</a>
+        <a href="/dashboard?view=view_medicines">View Medicines</a>
+        <a href="/dashboard?view=stock">Stock Management</a>
+    </div>
+
+    <div class="dashboard-content">
+
+        {% if view == "add_medicine" %}
+            {% include "partials/add_medicine.html" %}
+
+        {% elif view == "view_medicines" %}
+            {% include "partials/view_medicines.html" %}
+            
+        {% elif view == "stock" %}
+            {% include "partials/stock.html" %}
+
+        {% else %}
+            <!-- Default dashboard -->
+            <h2>Welcome {{session.get('name')}}!</h2>
+            <div id="map"></div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+
+{% else %}
+<!-- User Dashboard -->
+
+<div class="dashboard-container">
+    <h2>Welcome {{ session.get('name') }}!</h2>
+    <div class="map-section">
+        <h3>Find Nearby Pharmacies</h3>
+        <div id="map"></div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+.main-container.dashboard-mode{
+    display: flex;
+    align-items: stretch;   
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    min-height: calc(100vh - 120px);
+}
+
+.dashboard-container h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: 100%;
+}
+
+.dashboard-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.operations-sidebar {
+    width: 200px;
+    background: #34495e;
+    color: white;
+    padding: 20px;
+    border-radius: 0 10px 10px 0;
+    overflow-y: auto;
+    height: 100%;
+}
+
+
+.operations-sidebar a {
+    display: block;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.operations-sidebar a:hover {
+    background: #2c3e50;
+}
+
+.map-section {
+    display: flex;
+    flex: 1;
+    background: white;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#map {
+    flex: 1;
+    min-height: 400px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",async ()=> {
+
+    var indiaBounds = [
+        [6.4627, 68.1097],
+        [35.5133, 97.3956]
+    ];
+
+    // Make map GLOBAL inside this function
+    window.map = L.map('map');
+    map.fitBounds(indiaBounds);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+
+
+    // 👤 User Location
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+
+            var lat = position.coords.latitude;
+            var lng = position.coords.longitude;
+
+
+            L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup("You are here")
+                .openPopup();
+        });
+    }
+
+
+    // 💊 Load pharmacies
+    let res = await fetch("/pharmacies");
+    let data = await res.json();
+
+        data.forEach(pharmacy => {
+            L.marker([pharmacy.latitude, pharmacy.longitude])
+                .addTo(map)
+                .bindPopup(pharmacy.name);
+        });
+
+    });
+
+let btn = document.getElementsByTagName("a");
+for(let i=0; i<btn.length; i++){
+    btn[i].addEventListener("click", function(e){
+        e.preventDefault();
+        window.location.href = this.href;   
+    });
+}
+
+</script>
+
+{% endblock %}

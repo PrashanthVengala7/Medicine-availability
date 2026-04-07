@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="register-container">
+    <h2>Register for an Account</h2>
+    <form id = "registerform">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" pattern="[A-Za-z0-9_]{4,20}" 
+        title="Username must be 4-20 characters and can contain letters, numbers, and underscores only" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+            <option value="admin">Admin</option>
+            <option value="user" selected>User</option>
+        </select>
+        <!-- Pharmacy name field, only shown for admin -->
+        <div id="pharmacyField" style="display:none;">
+            <label for="pharmacy_name">Pharmacy Name</label>
+            <input type="text" id="pharmacy_name" name="pharmacy_name">
+            <label for="pharmacy_phone">Pharmacy Phone</label>
+            <input type="tel" id="pharmacy_phone" name="pharmacy_phone" pattern="\+[0-9]{2}[ -]?[0-9]{10}"  placeholder="+91 1234567890">
+            <label for="pharmacy_address">Pharmacy Address</label>
+            <input type="text" id="pharmacy_address" name="pharmacy_address">
+            <label for="latitude">Latitude</label>
+            <input type="number" step="any" id="latitude" name="latitude">
+            <label for="longitude">Longitude</label>
+            <input type="number" step="any" id="longitude" name="longitude">
+            <button type="button" id="getLocation">Use Current Location</button>
+        </div>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login here</a>.</p>
+</div>
+
+<script src="{{ url_for('static', filename='register.js') }}"></script>
+
+{% endblock %}

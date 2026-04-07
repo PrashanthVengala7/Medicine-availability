@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="login-container">
+    <h2>Login to Your Account</h2>
+    <form id="loginform">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account? <a href="/register">Register here</a>.</p>
+</div>
+
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+
+<script>
+const form = document.getElementById("loginform");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+        alert("Login successful!");
+        window.location.href = "/dashboard";
+    } else {
+        alert(data.error);
+    }
+
+});
+</script>
+
+
+{% endblock %}

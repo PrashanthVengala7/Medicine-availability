@@ -1,0 +1,434 @@
+/* Navbar Container */
+
+.navbar {
+    background-color: #2c3e50;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.logo a {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Links */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Search Box */
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+/* Navbar Search Button */
+.search-box .search-btn {
+    padding: 6px 15px;
+    margin-left: 5px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.search-box .search-btn:hover {
+    background-color: #2980b9;
+}
+
+.footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    margin-top: 70px;      /* navbar height */
+    margin-bottom: 60px;   /* footer height */
+    background-color: #f5f6fa;
+}
+
+.main-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+    min-height: 80vh;
+}
+/* Suggestions Dropdown */
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.suggestion-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f2f2f2;
+}
+
+/* index page */
+.landing {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.landing h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.landing p {
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.landing-search {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.landing-input-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+}
+
+.landing-input-wrap input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* Landing Page Search Button */
+.landing-search .search-btn {
+    padding: 12px 30px;
+    margin-left: 10px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.landing-search .search-btn:hover {
+    background-color: #229954;
+    transform: scale(1.05);
+}
+
+.landing-search .search-btn:active {
+    transform: scale(0.98);
+}
+
+.landing-input-wrap .suggestions-box {
+    width: 100%;
+    left: 0;
+    top: calc(100% + 8px);
+    text-align: left;
+}
+
+@media (max-width: 640px) {
+    .landing-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .landing-input-wrap {
+        max-width: none;
+    }
+
+    .landing-search .search-btn {
+        margin-left: 0;
+    }
+}
+
+
+/* results for search */
+#results {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.medicine-card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* login page */
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container for the login form */
+.login-container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Heading */
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Labels */
+.login-container label {
+    display: block;
+    text-align: left;
+    margin: 10px 0 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Inputs */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Button */
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.login-container button:hover {
+    background: #0056b3;
+}
+
+/* Register link */
+.login-container p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.login-container a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.login-container a:hover {
+    text-decoration: underline;
+}
+
+
+/* register page */
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e6f0ff, #f5f9ff);
+}
+
+/* Container */
+.register-container {
+    width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Title */
+.register-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* Labels */
+.register-container label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+/* Inputs + Select */
+.register-container input,
+.register-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccd6e0;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Focus Effect */
+.register-container input:focus,
+.register-container select:focus {
+    border-color: #4a90e2;
+    outline: none;
+    box-shadow: 0 0 4px rgba(74, 144, 226, 0.4);
+}
+
+/* ---------- Pharmacy Section ---------- */
+
+#pharmacyField {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #f7faff;
+    border: 1px solid #d6e4f5;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Pharmacy section title look (optional future use) */
+#pharmacyField label:first-child {
+    margin-top: 0;
+}
+
+/* ---------- Location Button ---------- */
+
+#getLocation {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#getLocation:hover {
+    background: #27ae60;
+}
+
+/* ---------- Submit Button ---------- */
+
+.register-container button[type="submit"] {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-container button[type="submit"]:hover {
+    background: #357abd;
+}
+
+/* Login Link */
+.register-container p {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+.register-container a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-container a:hover {
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

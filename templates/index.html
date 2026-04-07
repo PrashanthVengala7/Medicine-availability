@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="landing">
+
+    <h1>Find Medicine Availability Nearby</h1>
+    <p>Search medicines and check which pharmacy has them in stock.</p>
+
+    <!-- Search Box -->
+    <div class="landing-search">
+        <div class="landing-input-wrap">
+            <input type="text" class="searchInput" id="landing-searchInput" placeholder="Search medicine...">
+            <div class="suggestions-box" id="suggestions-box"></div>
+        </div>
+        <button class="search-btn" id="landing-search-btn">Search</button>
+    </div>
+
+    <!-- Results -->`
+    <div id="res"></div>
+
+</div>
+
+<script src="{{ url_for('static', filename='search.js') }}"></script>
+
+
+{% endblock %}
